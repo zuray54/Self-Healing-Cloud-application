@@ -1,0 +1,9 @@
+services:
+  self-healing-app:
+    build: .
+    container_name: self-healing-cloud-app
+    ports:
+      - "8085:80"
+    environment:
+      CRASH_PASSWORD: ${CRASH_PASSWORD:-change-this-demo-password}
+    restart: unless-stopped
